@@ -14,7 +14,7 @@ def get_qa_answer(vectorstore, question):
 
     context = "\n\n".join([doc.page_content for doc in docs])
 
-    # 2. Strict prompt (NO hallucination)
+    # 2. Strict prompt 
     prompt = f"""
 You are a website-based assistant.
 
@@ -31,7 +31,7 @@ Question:
 Answer:
 """
 
-    # 3. LLM (PyTorch only)
+    # 3. LLM 
     llm = pipeline(
         "text2text-generation",
         model="google/flan-t5-base",
